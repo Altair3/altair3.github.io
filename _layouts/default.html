@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en-US' }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ site.title }}</title>
+    <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+    <style>
+      .toggle-container {
+        margin: 20px 0;
+        display: flex;
+        gap: 8px;
+      }
+      .toggle-btn {
+        padding: 8px 14px;
+        border: 1px solid #267CB9;
+        background: #fff;
+        color: #267CB9;
+        border-radius: 4px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 13px;
+        transition: all 0.15s ease;
+      }
+      .toggle-btn.active {
+        background: #267CB9;
+        color: #fff;
+      }
+      .resume-section {
+        display: none;
+      }
+      .resume-section.active {
+        display: block;
+      }
+      .sidebar-links {
+        list-style: none;
+        padding: 0;
+        margin: 15px 0;
+        font-size: 14px;
+        line-height: 1.8;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <header>
+        <h1><a href="{{ '/' | absolute_url }}">{{ site.title }}</a></h1>
+        <p>{{ site.description }}</p>
+
+        <ul class="sidebar-links">
+          <li><strong>Location:</strong> {{ site.location }}</li>
+          <li><strong>Email:</strong> <a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+          <li><strong>Phone:</strong> {{ site.phone }}</li>
+          <li><strong>LinkedIn:</strong> <a href="{{ site.linkedin }}" target="_blank">https://linkedin.com</a></li>
+        </ul>
+
+        <div class="toggle-container">
+          <button id="btn-dev" class="toggle-btn active" onclick="showResume('dev')">Engineering / Dev</button>
+          <button id="btn-pm" class="toggle-btn" onclick="showResume('pm')">Product Manager</button>
+        </div>
+      </header>
+
+      <section>
+        {{ content }}
+      </section>
+    </div>
+
+    <script>
+      function showResume(type) {
+        document.getElementById('resume-dev').classList.toggle('active', type === 'dev');
+        document.getElementById('resume-pm').classList.toggle('active', type === 'pm');
+        document.getElementById('btn-dev').classList.toggle('active', type === 'dev');
+        document.getElementById('btn-pm').classList.toggle('active', type === 'pm');
+        window.location.hash = type;
+      }
+
+      // Optional: Load PM view directly if URL ends in #pm
+      window.addEventListener('DOMContentLoaded', () => {
+        if (window.location.hash === '#pm') {
+          showResume('pm');
+        }
+      });
+    </script>
+  </body>
+</html>
+
