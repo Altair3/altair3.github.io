@@ -12,6 +12,13 @@
         display: flex;
         gap: 8px;
       }
+      .profile-photo {
+  	width: 150px;
+  	height: 150px;
+  	border-radius: 50%;
+  	object-fit: cover;
+  	margin: 12px 0;
+      }
       .toggle-btn {
         padding: 8px 14px;
         border: 1px solid #267CB9;
@@ -46,7 +53,10 @@
     <div class="wrapper">
       <header>
         <h1><a href="{{ '/' | absolute_url }}">{{ site.title }}</a></h1>
-        <p>{{ site.description }}</p>
+	{% if site.logo %}
+	  <img src="{{ site.logo | relative_url }}" alt="{{ site.title }}" class="profile-photo" />
+	{% endif %}  
+	<p>{{ site.description }}</p>
 
         <ul class="sidebar-links">
           <li><strong>Location:</strong> {{ site.location }}</li>
